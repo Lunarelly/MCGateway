@@ -1,0 +1,17 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: gateway
+    restart: always
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    ports:
+      - "127.0.0.1:14000:14000"
+
+    environment:
+      SERVER_NAME: ":14000"
